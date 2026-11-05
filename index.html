@@ -1628,6 +1628,30 @@ body{font-weight:500}
 .date-hero::before{display:none!important}
 #dateHero{position:relative;isolation:isolate}
 #dateHero .ink-bg{-webkit-mask-image:none;mask-image:none}
+
+/* separadores: nubes, corazon y estrellas */
+.orn-cute{display:flex;justify-content:center;padding:18px 0}
+.orn-cute svg{width:min(300px,82vw);height:auto;overflow:visible}
+.orn-cute .oc-heart{transform-box:fill-box;transform-origin:center;animation:ocBeat 2.6s ease-in-out infinite}
+.orn-cute .oc-cloud{animation:ocDrift 5s ease-in-out infinite}
+.orn-cute .oc-r{animation-delay:-2.5s}
+.orn-cute .oc-star{transform-box:fill-box;transform-origin:center;animation:ocTwinkle 2.4s ease-in-out infinite}
+.orn-cute .s2{animation-delay:-1.2s}
+@keyframes ocBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}}
+@keyframes ocDrift{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@keyframes ocTwinkle{0%,100%{opacity:.5;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+.orn-cute.drawn svg path,.orn-cute svg path{stroke-dasharray:none!important;stroke-dashoffset:0!important}
+/* puntualidad */
+.rsvp-puntual{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 16px;border-radius:999px;background:rgba(244,164,192,.2);border:1px solid rgba(183,110,121,.35);font-family:'Inter Tight',sans-serif;font-weight:600;font-size:15px;color:var(--dark);font-style:normal;line-height:1.35}
+.rsvp-puntual svg{width:18px;height:18px;flex:0 0 18px;color:#B76E79}
+/* colores de vestimenta */
+.dc-sw-row{flex-wrap:wrap;gap:14px 10px!important;max-width:340px;margin-left:auto;margin-right:auto}
+.dc-sw{width:72px}.dc-sw-n{font-size:13px!important;text-align:center;line-height:1.2}
+/* retrato */
+.iris-retrato{position:relative;width:min(300px,78vw);margin:10px auto 34px;padding:10px;border-radius:200px 200px 22px 22px;background:linear-gradient(160deg,#fff,#F7E7CE);border:1.5px solid rgba(183,110,121,.4);box-shadow:0 22px 44px -22px rgba(109,58,76,.5);animation:levitate 6.5s ease-in-out infinite}
+.iris-retrato img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:190px 190px 16px 16px}
+#sgal{position:relative;padding:60px 0 20px;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.orn-cute *,.iris-retrato{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1735,6 +1759,7 @@ body{font-weight:500}
       </p>
       <span class="intro-firma">Iris Araceli</span>
     </div>
+    <figure class="iris-retrato rv"><img src="https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/cumple-iris-araceli-troncoso-villafana/rosa-2.jpg" alt="Iris Araceli con su vestido rosa" width="733" height="1100"></figure>
 
   </section>
 
@@ -1791,18 +1816,16 @@ body{font-weight:500}
     </div>
   </section>
 
-  <div class="orn rv">
-    <svg viewBox="0 0 300 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="0" y1="20" x2="96" y2="20" stroke="#c6a9ad" stroke-width="0.85" opacity="0.34"/>
-      <line x1="0" y1="23" x2="88" y2="23" stroke="#c6a9ad" stroke-width="0.38" opacity="0.16"/>
-      <path d="M96 21.5 Q104 7 116 21.5" stroke="#B76E79" stroke-width="0.95" fill="none" opacity="0.46"/>
-      <path d="M122 21.5 L126.5 15.5 L131 21.5 L126.5 27.5 Z" fill="#ffdee2" fill-opacity="0.40" stroke="#ffdee2" stroke-width="0.4" opacity="0.5"/>
-      <path d="M150 6 L165 21.5 L150 37 L135 21.5 Z" fill="rgba(180,121,142,0.09)" stroke="#B76E79" stroke-width="1.05" opacity="0.50"/>
-      <circle cx="150" cy="21.5" r="4.5" fill="rgba(238,195,199,0.22)" stroke="#B76E79" stroke-width="0.7" opacity="0.58"/>
-      <path d="M169 21.5 L173.5 15.5 L178 21.5 L173.5 27.5 Z" fill="#ffdee2" fill-opacity="0.40" stroke="#ffdee2" stroke-width="0.4" opacity="0.5"/>
-      <path d="M184 21.5 Q196 7 204 21.5" stroke="#B76E79" stroke-width="0.95" fill="none" opacity="0.46"/>
-      <line x1="204" y1="20" x2="300" y2="20" stroke="#c6a9ad" stroke-width="0.85" opacity="0.34"/>
-      <line x1="212" y1="23" x2="300" y2="23" stroke="#c6a9ad" stroke-width="0.38" opacity="0.16"/>
+  <div class="orn orn-cute rv" aria-hidden="true">
+    <svg viewBox="0 0 300 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 30 H96" stroke="#c98b94" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+      <path d="M204 30 H292" stroke="#c98b94" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+      <g class="oc-cloud oc-l"><path d="M100 36 a8 8 0 0 1 3-15 a11 11 0 0 1 20-3 a8 8 0 0 1 11 8 a6 6 0 0 1-1 10 Z" fill="#fff" stroke="#c98b94" stroke-width="1.1"/></g>
+      <g class="oc-heart"><path d="M150 40 C138 31 133 25 133 19 C133 14 137 11 141 11 C145 11 148 13 150 17 C152 13 155 11 159 11 C163 11 167 14 167 19 C167 25 162 31 150 40 Z" fill="#f4a4c0" stroke="#B76E79" stroke-width="1.1"/></g>
+      <g class="oc-cloud oc-r"><path d="M166 36 a6 6 0 0 1-1-10 a8 8 0 0 1 11-8 a11 11 0 0 1 20 3 a8 8 0 0 1 3 15 Z" fill="#fff" stroke="#c98b94" stroke-width="1.1"/></g>
+      <path class="oc-star s1" d="M70 14 l1.6 3.4 3.4 1.6-3.4 1.6L70 24l-1.6-3.4L65 19l3.4-1.6z" fill="#F7E7CE" stroke="#c98b94" stroke-width=".8"/>
+      <path class="oc-star s2" d="M232 12 l1.3 2.8 2.8 1.3-2.8 1.3L232 20l-1.3-2.8-2.8-1.3 2.8-1.3z" fill="#F7E7CE" stroke="#c98b94" stroke-width=".8"/>
+      <circle cx="40" cy="22" r="1.6" fill="#f4a4c0"/><circle cx="262" cy="40" r="1.6" fill="#f4a4c0"/>
     </svg>
   </div>
 
@@ -1845,9 +1868,12 @@ body{font-weight:500}
             <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
           </div>
           <div class="loc1-label">Ceremonia Religiosa</div>
-          <div class="loc1-time">1:00 <span style="font-size:18px;letter-spacing:3px;">PM</span></div>
-          <div class="loc1-addr">Lugar<br><span style="font-size:16px;opacity:.8;">por confirmar</span></div>
+          <div class="loc1-time">11:00 <span style="font-size:18px;letter-spacing:3px;">AM</span></div>
+          <div class="loc1-addr">Templo de San Buenaventura<br>(Tercera Orden)<br><span style="font-size:16px;opacity:.8;">Jard&iacute;n Hidalgo 74, Col. Centro<br>36500 Irapuato, Gto.</span></div>
           <div class="loc1-hsep"></div>
+        </div>
+        <div class="loc1-cta">
+          <a class="btn" href="https://maps.app.goo.gl/whUWPnzM1ZwY1Y7v6" target="_blank" rel="noopener"><span>C&oacute;mo Llegar</span></a>
         </div>
       </div>
 
@@ -1901,18 +1927,16 @@ body{font-weight:500}
     <p class="cal-hint" data-en="Google opens in your browser. The Apple button downloads the event &mdash; open it and your phone will add it (also works with Outlook).">El bot&oacute;n de Google abre tu navegador. El de Apple descarga el evento &mdash; &aacute;brelo y tu tel&eacute;fono lo agrega solo (tambi&eacute;n sirve para Outlook).</p>
   </section>
 
-  <div class="orn rv">
-    <svg viewBox="0 0 300 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="0" y1="20" x2="96" y2="20" stroke="#c6a9ad" stroke-width="0.85" opacity="0.34"/>
-      <line x1="0" y1="23" x2="88" y2="23" stroke="#c6a9ad" stroke-width="0.38" opacity="0.16"/>
-      <path d="M96 21.5 Q104 7 116 21.5" stroke="#B76E79" stroke-width="0.95" fill="none" opacity="0.46"/>
-      <path d="M122 21.5 L126.5 15.5 L131 21.5 L126.5 27.5 Z" fill="#ffdee2" fill-opacity="0.40" stroke="#ffdee2" stroke-width="0.4" opacity="0.5"/>
-      <path d="M150 6 L165 21.5 L150 37 L135 21.5 Z" fill="rgba(180,121,142,0.09)" stroke="#B76E79" stroke-width="1.05" opacity="0.50"/>
-      <circle cx="150" cy="21.5" r="4.5" fill="rgba(238,195,199,0.22)" stroke="#B76E79" stroke-width="0.7" opacity="0.58"/>
-      <path d="M169 21.5 L173.5 15.5 L178 21.5 L173.5 27.5 Z" fill="#ffdee2" fill-opacity="0.40" stroke="#ffdee2" stroke-width="0.4" opacity="0.5"/>
-      <path d="M184 21.5 Q196 7 204 21.5" stroke="#B76E79" stroke-width="0.95" fill="none" opacity="0.46"/>
-      <line x1="204" y1="20" x2="300" y2="20" stroke="#c6a9ad" stroke-width="0.85" opacity="0.34"/>
-      <line x1="212" y1="23" x2="300" y2="23" stroke="#c6a9ad" stroke-width="0.38" opacity="0.16"/>
+  <div class="orn orn-cute rv" aria-hidden="true">
+    <svg viewBox="0 0 300 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 30 H96" stroke="#c98b94" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+      <path d="M204 30 H292" stroke="#c98b94" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+      <g class="oc-cloud oc-l"><path d="M100 36 a8 8 0 0 1 3-15 a11 11 0 0 1 20-3 a8 8 0 0 1 11 8 a6 6 0 0 1-1 10 Z" fill="#fff" stroke="#c98b94" stroke-width="1.1"/></g>
+      <g class="oc-heart"><path d="M150 40 C138 31 133 25 133 19 C133 14 137 11 141 11 C145 11 148 13 150 17 C152 13 155 11 159 11 C163 11 167 14 167 19 C167 25 162 31 150 40 Z" fill="#f4a4c0" stroke="#B76E79" stroke-width="1.1"/></g>
+      <g class="oc-cloud oc-r"><path d="M166 36 a6 6 0 0 1-1-10 a8 8 0 0 1 11-8 a11 11 0 0 1 20 3 a8 8 0 0 1 3 15 Z" fill="#fff" stroke="#c98b94" stroke-width="1.1"/></g>
+      <path class="oc-star s1" d="M70 14 l1.6 3.4 3.4 1.6-3.4 1.6L70 24l-1.6-3.4L65 19l3.4-1.6z" fill="#F7E7CE" stroke="#c98b94" stroke-width=".8"/>
+      <path class="oc-star s2" d="M232 12 l1.3 2.8 2.8 1.3-2.8 1.3L232 20l-1.3-2.8-2.8-1.3 2.8-1.3z" fill="#F7E7CE" stroke="#c98b94" stroke-width=".8"/>
+      <circle cx="40" cy="22" r="1.6" fill="#f4a4c0"/><circle cx="262" cy="40" r="1.6" fill="#f4a4c0"/>
     </svg>
   </div>
 
@@ -1927,7 +1951,7 @@ body{font-weight:500}
       <div class="itv4-card">
         <div class="itv4-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5M9.5 4.5h5"/><path d="M5 22V12l7-5 7 5v10"/><path d="M10 22v-4a2 2 0 0 1 4 0v4"/><path d="M3 22h18"/></svg></div>
         <div class="itv4-info">
-          <div class="itv4-time">1:00 PM</div>
+          <div class="itv4-time">11:00 AM</div>
           <div class="itv4-label">Ceremonia religiosa</div>
         </div>
       </div>
@@ -1997,35 +2021,20 @@ body{font-weight:500}
     </div>
   </section>
 
-  <div class="orn rv">
-    <svg viewBox="0 0 300 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="0" y1="20" x2="96" y2="20" stroke="#c6a9ad" stroke-width="0.85" opacity="0.34"/>
-      <line x1="0" y1="23" x2="88" y2="23" stroke="#c6a9ad" stroke-width="0.38" opacity="0.16"/>
-      <path d="M96 21.5 Q104 7 116 21.5" stroke="#B76E79" stroke-width="0.95" fill="none" opacity="0.46"/>
-      <path d="M122 21.5 L126.5 15.5 L131 21.5 L126.5 27.5 Z" fill="#ffdee2" fill-opacity="0.40" stroke="#ffdee2" stroke-width="0.4" opacity="0.5"/>
-      <path d="M150 6 L165 21.5 L150 37 L135 21.5 Z" fill="rgba(180,121,142,0.09)" stroke="#B76E79" stroke-width="1.05" opacity="0.50"/>
-      <circle cx="150" cy="21.5" r="4.5" fill="rgba(238,195,199,0.22)" stroke="#B76E79" stroke-width="0.7" opacity="0.58"/>
-      <path d="M169 21.5 L173.5 15.5 L178 21.5 L173.5 27.5 Z" fill="#ffdee2" fill-opacity="0.40" stroke="#ffdee2" stroke-width="0.4" opacity="0.5"/>
-      <path d="M184 21.5 Q196 7 204 21.5" stroke="#B76E79" stroke-width="0.95" fill="none" opacity="0.46"/>
-      <line x1="204" y1="20" x2="300" y2="20" stroke="#c6a9ad" stroke-width="0.85" opacity="0.34"/>
-      <line x1="212" y1="23" x2="300" y2="23" stroke="#c6a9ad" stroke-width="0.38" opacity="0.16"/>
+  <div class="orn orn-cute rv" aria-hidden="true">
+    <svg viewBox="0 0 300 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 30 H96" stroke="#c98b94" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+      <path d="M204 30 H292" stroke="#c98b94" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+      <g class="oc-cloud oc-l"><path d="M100 36 a8 8 0 0 1 3-15 a11 11 0 0 1 20-3 a8 8 0 0 1 11 8 a6 6 0 0 1-1 10 Z" fill="#fff" stroke="#c98b94" stroke-width="1.1"/></g>
+      <g class="oc-heart"><path d="M150 40 C138 31 133 25 133 19 C133 14 137 11 141 11 C145 11 148 13 150 17 C152 13 155 11 159 11 C163 11 167 14 167 19 C167 25 162 31 150 40 Z" fill="#f4a4c0" stroke="#B76E79" stroke-width="1.1"/></g>
+      <g class="oc-cloud oc-r"><path d="M166 36 a6 6 0 0 1-1-10 a8 8 0 0 1 11-8 a11 11 0 0 1 20 3 a8 8 0 0 1 3 15 Z" fill="#fff" stroke="#c98b94" stroke-width="1.1"/></g>
+      <path class="oc-star s1" d="M70 14 l1.6 3.4 3.4 1.6-3.4 1.6L70 24l-1.6-3.4L65 19l3.4-1.6z" fill="#F7E7CE" stroke="#c98b94" stroke-width=".8"/>
+      <path class="oc-star s2" d="M232 12 l1.3 2.8 2.8 1.3-2.8 1.3L232 20l-1.3-2.8-2.8-1.3 2.8-1.3z" fill="#F7E7CE" stroke="#c98b94" stroke-width=".8"/>
+      <circle cx="40" cy="22" r="1.6" fill="#f4a4c0"/><circle cx="262" cy="40" r="1.6" fill="#f4a4c0"/>
     </svg>
   </div>
 
-  <div class="orn rv">
-    <svg viewBox="0 0 300 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="0" y1="20" x2="96" y2="20" stroke="#c6a9ad" stroke-width="0.85" opacity="0.34"/>
-      <line x1="0" y1="23" x2="88" y2="23" stroke="#c6a9ad" stroke-width="0.38" opacity="0.16"/>
-      <path d="M96 21.5 Q104 7 116 21.5" stroke="#B76E79" stroke-width="0.95" fill="none" opacity="0.46"/>
-      <path d="M122 21.5 L126.5 15.5 L131 21.5 L126.5 27.5 Z" fill="#ffdee2" fill-opacity="0.40" stroke="#ffdee2" stroke-width="0.4" opacity="0.5"/>
-      <path d="M150 6 L165 21.5 L150 37 L135 21.5 Z" fill="rgba(180,121,142,0.09)" stroke="#B76E79" stroke-width="1.05" opacity="0.50"/>
-      <circle cx="150" cy="21.5" r="4.5" fill="rgba(238,195,199,0.22)" stroke="#B76E79" stroke-width="0.7" opacity="0.58"/>
-      <path d="M169 21.5 L173.5 15.5 L178 21.5 L173.5 27.5 Z" fill="#ffdee2" fill-opacity="0.40" stroke="#ffdee2" stroke-width="0.4" opacity="0.5"/>
-      <path d="M184 21.5 Q196 7 204 21.5" stroke="#B76E79" stroke-width="0.95" fill="none" opacity="0.46"/>
-      <line x1="204" y1="20" x2="300" y2="20" stroke="#c6a9ad" stroke-width="0.85" opacity="0.34"/>
-      <line x1="212" y1="23" x2="300" y2="23" stroke="#c6a9ad" stroke-width="0.38" opacity="0.16"/>
-    </svg>
-  </div>
+
 
 
   <!-- CODIGO DE VESTIMENTA -->
@@ -2041,7 +2050,7 @@ body{font-weight:500}
     </div>
     <!-- Colores: llenar DC_SUGERIDOS / DC_EVITAR en el JS cuando el cliente los mande -->
     <div class="dc-colors" id="dcColors">
-      <p class="dc-pend" id="dcPend">Colores sugeridos y a evitar: por confirmar</p>
+      
     </div>
   </section>
 
@@ -2080,56 +2089,46 @@ body{font-weight:500}
     </div>
   </section>
 
-  <div class="orn rv">
-    <svg viewBox="0 0 300 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="0" y1="20" x2="96" y2="20" stroke="#c6a9ad" stroke-width="0.85" opacity="0.34"/>
-      <line x1="0" y1="23" x2="88" y2="23" stroke="#c6a9ad" stroke-width="0.38" opacity="0.16"/>
-      <path d="M96 21.5 Q104 7 116 21.5" stroke="#B76E79" stroke-width="0.95" fill="none" opacity="0.46"/>
-      <path d="M122 21.5 L126.5 15.5 L131 21.5 L126.5 27.5 Z" fill="#ffdee2" fill-opacity="0.40" stroke="#ffdee2" stroke-width="0.4" opacity="0.5"/>
-      <path d="M150 6 L165 21.5 L150 37 L135 21.5 Z" fill="rgba(180,121,142,0.09)" stroke="#B76E79" stroke-width="1.05" opacity="0.50"/>
-      <circle cx="150" cy="21.5" r="4.5" fill="rgba(238,195,199,0.22)" stroke="#B76E79" stroke-width="0.7" opacity="0.58"/>
-      <path d="M169 21.5 L173.5 15.5 L178 21.5 L173.5 27.5 Z" fill="#ffdee2" fill-opacity="0.40" stroke="#ffdee2" stroke-width="0.4" opacity="0.5"/>
-      <path d="M184 21.5 Q196 7 204 21.5" stroke="#B76E79" stroke-width="0.95" fill="none" opacity="0.46"/>
-      <line x1="204" y1="20" x2="300" y2="20" stroke="#c6a9ad" stroke-width="0.85" opacity="0.34"/>
-      <line x1="212" y1="23" x2="300" y2="23" stroke="#c6a9ad" stroke-width="0.38" opacity="0.16"/>
-    </svg>
-  </div>
-
-
-
-  <div class="orn rv">
-    <svg viewBox="0 0 300 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="0" y1="20" x2="96" y2="20" stroke="#c6a9ad" stroke-width="0.85" opacity="0.34"/>
-      <line x1="0" y1="23" x2="88" y2="23" stroke="#c6a9ad" stroke-width="0.38" opacity="0.16"/>
-      <path d="M96 21.5 Q104 7 116 21.5" stroke="#B76E79" stroke-width="0.95" fill="none" opacity="0.46"/>
-      <path d="M122 21.5 L126.5 15.5 L131 21.5 L126.5 27.5 Z" fill="#ffdee2" fill-opacity="0.40" stroke="#ffdee2" stroke-width="0.4" opacity="0.5"/>
-      <path d="M150 6 L165 21.5 L150 37 L135 21.5 Z" fill="rgba(180,121,142,0.09)" stroke="#B76E79" stroke-width="1.05" opacity="0.50"/>
-      <circle cx="150" cy="21.5" r="4.5" fill="rgba(238,195,199,0.22)" stroke="#B76E79" stroke-width="0.7" opacity="0.58"/>
-      <path d="M169 21.5 L173.5 15.5 L178 21.5 L173.5 27.5 Z" fill="#ffdee2" fill-opacity="0.40" stroke="#ffdee2" stroke-width="0.4" opacity="0.5"/>
-      <path d="M184 21.5 Q196 7 204 21.5" stroke="#B76E79" stroke-width="0.95" fill="none" opacity="0.46"/>
-      <line x1="204" y1="20" x2="300" y2="20" stroke="#c6a9ad" stroke-width="0.85" opacity="0.34"/>
-      <line x1="212" y1="23" x2="300" y2="23" stroke="#c6a9ad" stroke-width="0.38" opacity="0.16"/>
+  <div class="orn orn-cute rv" aria-hidden="true">
+    <svg viewBox="0 0 300 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 30 H96" stroke="#c98b94" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+      <path d="M204 30 H292" stroke="#c98b94" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+      <g class="oc-cloud oc-l"><path d="M100 36 a8 8 0 0 1 3-15 a11 11 0 0 1 20-3 a8 8 0 0 1 11 8 a6 6 0 0 1-1 10 Z" fill="#fff" stroke="#c98b94" stroke-width="1.1"/></g>
+      <g class="oc-heart"><path d="M150 40 C138 31 133 25 133 19 C133 14 137 11 141 11 C145 11 148 13 150 17 C152 13 155 11 159 11 C163 11 167 14 167 19 C167 25 162 31 150 40 Z" fill="#f4a4c0" stroke="#B76E79" stroke-width="1.1"/></g>
+      <g class="oc-cloud oc-r"><path d="M166 36 a6 6 0 0 1-1-10 a8 8 0 0 1 11-8 a11 11 0 0 1 20 3 a8 8 0 0 1 3 15 Z" fill="#fff" stroke="#c98b94" stroke-width="1.1"/></g>
+      <path class="oc-star s1" d="M70 14 l1.6 3.4 3.4 1.6-3.4 1.6L70 24l-1.6-3.4L65 19l3.4-1.6z" fill="#F7E7CE" stroke="#c98b94" stroke-width=".8"/>
+      <path class="oc-star s2" d="M232 12 l1.3 2.8 2.8 1.3-2.8 1.3L232 20l-1.3-2.8-2.8-1.3 2.8-1.3z" fill="#F7E7CE" stroke="#c98b94" stroke-width=".8"/>
+      <circle cx="40" cy="22" r="1.6" fill="#f4a4c0"/><circle cx="262" cy="40" r="1.6" fill="#f4a4c0"/>
     </svg>
   </div>
 
 
 
 
-  <div class="orn rv">
-    <svg viewBox="0 0 300 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="0" y1="20" x2="96" y2="20" stroke="#c6a9ad" stroke-width="0.85" opacity="0.34"/>
-      <line x1="0" y1="23" x2="88" y2="23" stroke="#c6a9ad" stroke-width="0.38" opacity="0.16"/>
-      <path d="M96 21.5 Q104 7 116 21.5" stroke="#B76E79" stroke-width="0.95" fill="none" opacity="0.46"/>
-      <path d="M122 21.5 L126.5 15.5 L131 21.5 L126.5 27.5 Z" fill="#ffdee2" fill-opacity="0.40" stroke="#ffdee2" stroke-width="0.4" opacity="0.5"/>
-      <path d="M150 6 L165 21.5 L150 37 L135 21.5 Z" fill="rgba(180,121,142,0.09)" stroke="#B76E79" stroke-width="1.05" opacity="0.50"/>
-      <circle cx="150" cy="21.5" r="4.5" fill="rgba(238,195,199,0.22)" stroke="#B76E79" stroke-width="0.7" opacity="0.58"/>
-      <path d="M169 21.5 L173.5 15.5 L178 21.5 L173.5 27.5 Z" fill="#ffdee2" fill-opacity="0.40" stroke="#ffdee2" stroke-width="0.4" opacity="0.5"/>
-      <path d="M184 21.5 Q196 7 204 21.5" stroke="#B76E79" stroke-width="0.95" fill="none" opacity="0.46"/>
-      <line x1="204" y1="20" x2="300" y2="20" stroke="#c6a9ad" stroke-width="0.85" opacity="0.34"/>
-      <line x1="212" y1="23" x2="300" y2="23" stroke="#c6a9ad" stroke-width="0.38" opacity="0.16"/>
-    </svg>
-  </div>
 
+
+
+
+
+
+
+
+  <!-- GALERIA — rueda 3D con reflejo -->
+  <section id="sgal">
+    <div class="eyebrow eyebrow-gold rv">Mis recuerdos</div>
+    <h2 class="sec-title rv">Galer&iacute;a</h2>
+    <div class="wheel-scene rv" id="wheel-scene">
+      <div class="wheel-ring" id="wheel-ring">
+        <div class="wheel-card"><img src="https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/cumple-iris-araceli-troncoso-villafana/rosa-1.jpg" alt="Iris Araceli"></div>
+        <div class="wheel-card"><img src="https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/cumple-iris-araceli-troncoso-villafana/rosa-2.jpg" alt="Iris Araceli"></div>
+        <div class="wheel-card"><img src="https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/cumple-iris-araceli-troncoso-villafana/rosa-3.jpg" alt="Iris Araceli"></div>
+        <div class="wheel-card"><img src="https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/cumple-iris-araceli-troncoso-villafana/rosa-4.jpg" alt="Iris Araceli"></div>
+        <div class="wheel-card"><img src="https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/cumple-iris-araceli-troncoso-villafana/rosa-5.jpg" alt="Iris Araceli"></div>
+        <div class="wheel-card"><img src="https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/cumple-iris-araceli-troncoso-villafana/rosa-6.jpg" alt="Iris Araceli"></div>
+      </div>
+    </div>
+    <p class="wgal-hint">Arrastra para girar &middot; toca para ver</p>
+  </section>
 
   <!-- MESA DE REGALOS — OBLIGATORIA -->
   <section id="sregalos">
@@ -2200,18 +2199,16 @@ body{font-weight:500}
     </div>
   </section>
 
-  <div class="orn rv">
-    <svg viewBox="0 0 300 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="0" y1="20" x2="96" y2="20" stroke="#c6a9ad" stroke-width="0.85" opacity="0.34"/>
-      <line x1="0" y1="23" x2="88" y2="23" stroke="#c6a9ad" stroke-width="0.38" opacity="0.16"/>
-      <path d="M96 21.5 Q104 7 116 21.5" stroke="#B76E79" stroke-width="0.95" fill="none" opacity="0.46"/>
-      <path d="M122 21.5 L126.5 15.5 L131 21.5 L126.5 27.5 Z" fill="#ffdee2" fill-opacity="0.40" stroke="#ffdee2" stroke-width="0.4" opacity="0.5"/>
-      <path d="M150 6 L165 21.5 L150 37 L135 21.5 Z" fill="rgba(180,121,142,0.09)" stroke="#B76E79" stroke-width="1.05" opacity="0.50"/>
-      <circle cx="150" cy="21.5" r="4.5" fill="rgba(238,195,199,0.22)" stroke="#B76E79" stroke-width="0.7" opacity="0.58"/>
-      <path d="M169 21.5 L173.5 15.5 L178 21.5 L173.5 27.5 Z" fill="#ffdee2" fill-opacity="0.40" stroke="#ffdee2" stroke-width="0.4" opacity="0.5"/>
-      <path d="M184 21.5 Q196 7 204 21.5" stroke="#B76E79" stroke-width="0.95" fill="none" opacity="0.46"/>
-      <line x1="204" y1="20" x2="300" y2="20" stroke="#c6a9ad" stroke-width="0.85" opacity="0.34"/>
-      <line x1="212" y1="23" x2="300" y2="23" stroke="#c6a9ad" stroke-width="0.38" opacity="0.16"/>
+  <div class="orn orn-cute rv" aria-hidden="true">
+    <svg viewBox="0 0 300 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 30 H96" stroke="#c98b94" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+      <path d="M204 30 H292" stroke="#c98b94" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+      <g class="oc-cloud oc-l"><path d="M100 36 a8 8 0 0 1 3-15 a11 11 0 0 1 20-3 a8 8 0 0 1 11 8 a6 6 0 0 1-1 10 Z" fill="#fff" stroke="#c98b94" stroke-width="1.1"/></g>
+      <g class="oc-heart"><path d="M150 40 C138 31 133 25 133 19 C133 14 137 11 141 11 C145 11 148 13 150 17 C152 13 155 11 159 11 C163 11 167 14 167 19 C167 25 162 31 150 40 Z" fill="#f4a4c0" stroke="#B76E79" stroke-width="1.1"/></g>
+      <g class="oc-cloud oc-r"><path d="M166 36 a6 6 0 0 1-1-10 a8 8 0 0 1 11-8 a11 11 0 0 1 20 3 a8 8 0 0 1 3 15 Z" fill="#fff" stroke="#c98b94" stroke-width="1.1"/></g>
+      <path class="oc-star s1" d="M70 14 l1.6 3.4 3.4 1.6-3.4 1.6L70 24l-1.6-3.4L65 19l3.4-1.6z" fill="#F7E7CE" stroke="#c98b94" stroke-width=".8"/>
+      <path class="oc-star s2" d="M232 12 l1.3 2.8 2.8 1.3-2.8 1.3L232 20l-1.3-2.8-2.8-1.3 2.8-1.3z" fill="#F7E7CE" stroke="#c98b94" stroke-width=".8"/>
+      <circle cx="40" cy="22" r="1.6" fill="#f4a4c0"/><circle cx="262" cy="40" r="1.6" fill="#f4a4c0"/>
     </svg>
   </div>
 
@@ -2249,6 +2246,7 @@ body{font-weight:500}
         <p class="rsvp-text-jen">
           <span>Conf&iacute;rmanos tu asistencia.<br>Con mucho gusto te esperamos.</span>
           <span class="rsvp-limite">Fecha l&iacute;mite: lunes 7 de diciembre de 2026</span>
+          <span class="rsvp-puntual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Tu puntualidad es muy importante para nosotros</span>
         </p>
 
         <div class="rsvp-divider-jen">
@@ -2640,7 +2638,7 @@ function initScrollReveal(){
 
 /* COUNTDOWN — 19 diciembre 2026 14:00 Irapuato (UTC-6) */
 (function(){
-  var target=new Date('2026-12-19T13:00:00-06:00').getTime();
+  var target=new Date('2026-12-19T11:00:00-06:00').getTime();
   var C=314.16;
   var ringsAnimated=false;
   function setRing(type,fraction){
@@ -2693,7 +2691,7 @@ function initScrollReveal(){
 
   var TXT={
     es:{t:'3 añitos de Iris Araceli',
-        d:'Ceremonia religiosa: 1:00 PM. Recepción: 2:00 PM — Barda "Real Jardín", Calz. de los Arcos 557, Rincón de los Arcos, 36633 Irapuato, Gto.\n\nInvitación: https://cumple-iris-araceli-troncoso-villafana.vercel.app',
+        d:'Ceremonia religiosa: 11:00 AM — Templo de San Buenaventura (Tercera Orden), Jdn. Hidalgo 74, Col. Centro, Irapuato.\n\nRecepción: 2:00 PM — Barda "Real Jardín", Calz. de los Arcos 557, Rincón de los Arcos, 36633 Irapuato, Gto.\n\nInvitación: https://cumple-iris-araceli-troncoso-villafana.vercel.app',
         ics:'/evento.ics'}
   };
   var LOC = encodeURIComponent('Barda Real Jardín, Calz. de los Arcos 557, Rincón de los Arcos, 36633 Irapuato, Gto.');
@@ -2703,7 +2701,7 @@ function initScrollReveal(){
     gcal.href =
       'https://calendar.google.com/calendar/render?action=TEMPLATE' +
       '&text='     + encodeURIComponent(x.t) +
-      '&dates=20261219T190000Z/20261220T040000Z' +
+      '&dates=20261219T170000Z/20261220T040000Z' +
       '&details='  + encodeURIComponent(x.d) +
       '&location=' + LOC +
       '&ctz=America/Mexico_City';
@@ -3431,7 +3429,7 @@ gsap.fromTo('.rsvp-deadline-jen',{opacity:0,letterSpacing:'1em'},{opacity:1,lett
   var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Menu de secciones */
-  var SECS=[['sinicio','Inicio'],['subic','Ubicaci\u00f3n'],['siti','Itinerario'],['sdress','Vestimenta'],['sfam','Familia'],['sregalos','Regalos'],['srsvp','Confirmar']]
+  var SECS=[['sinicio','Inicio'],['subic','Ubicaci\u00f3n'],['siti','Itinerario'],['sdress','Vestimenta'],['sfam','Familia'],['sgal','Galer\u00eda'],['sregalos','Regalos'],['srsvp','Confirmar']]
     .filter(function(x){ return document.getElementById(x[0]); });
   var pill=document.getElementById('navpill'), links=document.getElementById('npLinks'), ind=document.getElementById('npInd');
   var full=document.getElementById('navfull'), list=document.getElementById('nfList');
@@ -3603,7 +3601,9 @@ initSectionFades();
 /* ===== CODIGO DE VESTIMENTA — colores (llenar cuando el cliente los mande) =====
    Formato: {n:'Nombre', c:'#hex'}. Los circulos brillan e intercambian lugar. */
 (function(){
-  var DC_SUGERIDOS=[], DC_EVITAR=[];
+  var DC_SUGERIDOS=[{n:'Azul marino',c:'#2f3f5c'},{n:'Azul acero',c:'#5b7a99'},{n:'Verde azulado',c:'#3e6b6a'},{n:'Lavanda',c:'#a99bc0'},
+    {n:'Ciruela',c:'#5a2e4a'},{n:'Vino',c:'#7a2e3e'},{n:'Malva',c:'#9e6f86'},{n:'Gris perla',c:'#c9ccd3'}],
+      DC_EVITAR=[{n:'Rosa',c:'#f4a4c0'},{n:'Amarillo',c:'#f2d14b'}];
   var box=document.getElementById('dcColors'); if(!box) return;
   function grupo(t,arr){
     if(!arr.length) return '';
@@ -3613,14 +3613,16 @@ initSectionFades();
   if(DC_SUGERIDOS.length||DC_EVITAR.length){
     box.innerHTML=grupo('Colores sugeridos',DC_SUGERIDOS)+grupo('Por favor evita',DC_EVITAR);
     if(window.gsap && !(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+      /* intercambian de lugar por parejas vecinas */
       box.querySelectorAll('.dc-sw-row').forEach(function(row){
-        var it=row.querySelectorAll('.dc-sw'); if(it.length<2) return;
-        var a=it[0], b=it[it.length-1];
-        var tl=gsap.timeline({repeat:-1,repeatDelay:1.2});
-        tl.to(a,{x:function(){return b.offsetLeft-a.offsetLeft;},y:-10,duration:1.6,ease:'sine.inOut'},0)
-          .to(b,{x:function(){return a.offsetLeft-b.offsetLeft;},y:10,duration:1.6,ease:'sine.inOut'},0)
-          .to([a,b],{y:0,duration:.6,ease:'sine.out'},1.6)
-          .to([a,b],{x:0,duration:1.6,ease:'sine.inOut'},3.4);
+        var it=[].slice.call(row.querySelectorAll('.dc-sw'));
+        for(var k=0;k+1<it.length;k+=2){ (function(a,b,d){
+          var tl=gsap.timeline({repeat:-1,repeatDelay:1.4,delay:d});
+          tl.to(a,{x:function(){return b.offsetLeft-a.offsetLeft;},y:-8,duration:1.4,ease:'sine.inOut'},0)
+            .to(b,{x:function(){return a.offsetLeft-b.offsetLeft;},y:8,duration:1.4,ease:'sine.inOut'},0)
+            .to([a,b],{y:0,duration:.5},1.4)
+            .to([a,b],{x:0,duration:1.4,ease:'sine.inOut'},3);
+        })(it[k],it[k+1],k*.25); }
       });
     }
   }
